@@ -66,6 +66,10 @@ let
       node = "shinx";
       port = 6767;
     };
+    tdarr = {
+      node = "shinx";
+      port = 8265;
+    };
     torrent = {
       node = "shinx";
       port = 8080;

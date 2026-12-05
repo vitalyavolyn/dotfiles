@@ -35,13 +35,48 @@
           webuiPort = portFor "torrent";
           torrentingPort = 6881;
         };
+        tdarr = {
+          enable = true;
+          group = "multimedia";
+          libraryDir = [
+            "/mnt/media/downloads/complete/movies"
+            "/mnt/media/downloads/complete/tvshows"
+            "/mnt/media/tdarr-cache"
+          ];
+          server = {
+            webUIPort = portFor "tdarr";
+            serverPort = 8266;
+          };
+          nodes.local = {
+            priority = 10;
+            workers = {
+              transcodeGPU = 1;
+              transcodeCPU = 0;
+              healthcheckCPU = 1;
+              healthcheckGPU = 0;
+            };
+          };
+        };
       };
+
+      users.users.tdarr.extraGroups = [ "video" "render" ];
 
       users.groups.multimedia = {
         members = [ "vitalya" ];
       };
 
+      systemd.tmpfiles.rules = [
+        "d /mnt/media/tdarr-cache 0775 tdarr multimedia -"
+      ];
+
       systemd.services.plex.serviceConfig.CPUWeight = 800;
       systemd.services.flaresolverr.serviceConfig.CPUWeight = 15;
+      systemd.services.tdarr-node-local = {
+        environment.LIBVA_DRIVER_NAME = "iHD";
+        serviceConfig = {
+          CPUWeight = 20;
+          Nice = 10;
+        };
+      };
     };
 }
