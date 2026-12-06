@@ -51,7 +51,7 @@
             priority = 10;
             workers = {
               transcodeGPU = 1;
-              transcodeCPU = 0;
+              transcodeCPU = 1;
               healthcheckCPU = 1;
               healthcheckGPU = 0;
             };
