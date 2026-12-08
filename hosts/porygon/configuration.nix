@@ -11,7 +11,7 @@
       tailscale
       foundry
       podman
-      minecraft-vortex
+      minecraft-terrafirmagreg
       forgejo
       forgejo-runner
       unbound

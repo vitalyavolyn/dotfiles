@@ -1,6 +1,6 @@
 # Not a NixOS module — call this as a function to get one.
 # Usage: import ./_minecraft-server.nix { name = "..."; cfSlug = "..."; port = 1234; }
-{ name, cfSlug, port, initMemory ? "4G", maxMemory ? "8G", javaVersion ? "java21" }:
+{ name, cfSlug, port, initMemory ? "4G", maxMemory ? "8G", javaVersion ? "java21", excludeMods ? [ ] }:
 
 { lib, config, ... }:
 
@@ -28,6 +28,8 @@ let cfg = config.services.${name}; in
         MAX_MEMORY = maxMemory;
         RCON_PASSWORD = name;
         USE_AIKAR_FLAGS = "true";
+      } // lib.optionalAttrs (excludeMods != [ ]) {
+        CF_EXCLUDE_MODS = lib.concatStringsSep "," excludeMods;
       };
       environmentFiles = [ config.age.secrets.curseforge-token.path ];
       ports = [ "0.0.0.0:${toString port}:25565" ];
