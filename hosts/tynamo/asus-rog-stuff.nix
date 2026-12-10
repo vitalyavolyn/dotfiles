@@ -1,7 +1,10 @@
 { config, pkgs, ... }:
 
 {
-  boot.extraModprobeConfig = "options asus_nb_wmi tablet_mode_sw=3";
+  boot.extraModprobeConfig = ''
+    options asus_nb_wmi tablet_mode_sw=3
+    options nvidia NVreg_EnableS0ixPowerManagement=1
+  '';
 
   # built-in keyboard is USB, so mark it internal for tablet mode to disable it
   environment.etc."libinput/local-overrides.quirks".text = ''
@@ -28,6 +31,7 @@
     open = true;
     nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
+    dynamicBoost.enable = true;
 
     prime = {
       offload = {
