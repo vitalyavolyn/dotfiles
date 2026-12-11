@@ -71,7 +71,7 @@
           git = {
             enable = true;
             signing = {
-              key = "C5FD1B39EB6F5BFE";
+              key = "3CFD6376279136BB9254AA3C7676767676767626"; # 7676767676767626
               signByDefault = true;
               format = "openpgp";
             };
