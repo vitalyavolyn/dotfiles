@@ -14,6 +14,7 @@
       address = "0.0.0.0";
       port = inputs.self.lib.homelab.portFor "paperless";
       passwordFile = config.age.secrets.paperless-password.path;
+      tesseractLanguages = null;
       settings = {
         PAPERLESS_ADMIN_USER = "vitalya";
         PAPERLESS_OCR_LANGUAGE = "rus+eng+kaz";
