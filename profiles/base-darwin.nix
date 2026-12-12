@@ -23,6 +23,7 @@
       environment.systemPackages = [
         inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.agenix
         pkgs.ghostty-bin.terminfo
+        pkgs.openssh
       ];
 
       home-manager = {

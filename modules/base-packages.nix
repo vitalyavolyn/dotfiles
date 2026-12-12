@@ -15,6 +15,7 @@
     ];
 
     environment.variables.EDITOR = "vim";
+    environment.variables.COMMA_CACHING = "1";
 
     programs.gnupg.agent = {
       enable = true;

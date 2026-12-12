@@ -8,6 +8,7 @@ let
         experimental-features = [ "nix-command" "flakes" ];
       };
       optimise.automatic = true;
+      channel.enable = false;
     };
 
     nixpkgs.config.allowUnfree = true;
