@@ -1,9 +1,10 @@
 { inputs, ... }:
 
 {
-  den.aspects.media-server.nixos = { ... }:
+  den.aspects.media-server.nixos = { pkgs, ... }:
     let
       inherit (inputs.self.lib.homelab) portFor;
+      plexJellyfinSync = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.plex-jellyfin-sync;
     in
     {
       services = {
@@ -77,6 +78,28 @@
         serviceConfig = {
           CPUWeight = 20;
           Nice = 10;
+        };
+      };
+
+      environment.systemPackages = [ plexJellyfinSync ];
+
+      systemd.services.plex-jellyfin-sync = {
+        description = "Sync watched state between Plex and Jellyfin";
+        after = [ "plex.service" "jellyfin.service" ];
+        wants = [ "plex.service" "jellyfin.service" ];
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = "${plexJellyfinSync}/bin/plex-jellyfin-sync";
+        };
+      };
+
+      systemd.timers.plex-jellyfin-sync = {
+        description = "Periodic Plex/Jellyfin watched state sync";
+        wantedBy = [ "timers.target" ];
+        timerConfig = {
+          OnBootSec = "2min";
+          OnUnitActiveSec = "5min";
+          Unit = "plex-jellyfin-sync.service";
         };
       };
     };
