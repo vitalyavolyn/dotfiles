@@ -42,6 +42,12 @@
 
         services.logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
 
+        # Reduce NVMe read-ahead from 128 KB to 8 KB to avoid page-cache churn
+        # and read amplification when running large mmapped LLMs on 16 GB RAM.
+        services.udev.extraRules = ''
+          ACTION=="add|change", KERNEL=="nvme[0-9]n[0-9]", ATTR{queue/read_ahead_kb}="8"
+        '';
+
         networking = {
           networkmanager.enable = true;
           firewall.enable = false;
