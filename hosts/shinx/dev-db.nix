@@ -41,24 +41,4 @@ in
     after = [ "postgres-wait.service" ];
     wants = [ "postgres-wait.service" ];
   };
-
-  services.redis.servers.dev = {
-    enable = true;
-    bind = homelab.nodes.shinx.tailnetIp;
-    port = 6380;
-    unixSocket = null;
-    databases = 1;
-    appendOnly = false;
-    save = [ ];
-    settings = {
-      maxmemory = "128mb";
-      maxmemory-policy = "allkeys-lru";
-      protected-mode = "no";
-    };
-  };
-
-  systemd.services.redis-dev.serviceConfig = {
-    IPAddressDeny = "any";
-    IPAddressAllow = [ homelab.nodes.applin.tailnetIp ];
-  };
 }
