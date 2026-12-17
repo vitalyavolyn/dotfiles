@@ -19,6 +19,7 @@
   services.asusd = {
     enable = true;
   };
+  services.lact.enable = true;
 
   hardware.sensor.iio.enable = true;
 
