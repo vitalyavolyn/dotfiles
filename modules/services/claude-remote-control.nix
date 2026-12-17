@@ -16,7 +16,7 @@
           "HOME=/home/vitalya"
           "PATH=/etc/profiles/per-user/vitalya/bin:/run/current-system/sw/bin:/nix/var/nix/profiles/default/bin"
         ];
-        ExecStart = "${pkgs.claude-code}/bin/claude --permission-mode auto remote-control --spawn=same-dir";
+        ExecStart = "${pkgs.claude-code}/bin/claude remote-control --permission-mode auto --spawn=same-dir";
         Restart = "always";
         RestartSec = 5;
       };
