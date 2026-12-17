@@ -20,7 +20,6 @@
         home.packages = with pkgs; [
           # system utilities
           p7zip
-          file
           htop
           httpie
           (if extras then fastfetch else fastfetch-unwrapped)
@@ -36,7 +35,7 @@
           # dev tools
           nodejs_latest
           yarn-berry
-          bun
+          pnpm
         ];
 
         # TODO: move to vim module? use neovim???

@@ -20,7 +20,7 @@
         userSettings = {
           agent = {
             dock = "right";
-            sidebar_side = "right";
+            threads_sidebar.position = "right";
             play_sound_when_agent_done = "always";
             model_parameters = [ ];
           };

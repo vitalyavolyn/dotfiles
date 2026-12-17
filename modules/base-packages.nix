@@ -12,6 +12,8 @@
       tree
       gnupg
       jq
+      file
+      ripgrep
     ];
 
     environment.variables.EDITOR = "vim";
