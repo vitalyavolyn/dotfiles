@@ -59,7 +59,21 @@
         };
       };
 
+      virtualisation.oci-containers.containers."whisper-asr" = {
+        autoStart = true;
+        image = "docker.io/onerahmet/openai-whisper-asr-webservice:latest";
+        ports = [ "127.0.0.1:9000:9000" ];
+        volumes = [ "/var/lib/whisper-asr:/root/.cache" ];
+        environment = {
+          ASR_ENGINE = "faster_whisper";
+          ASR_MODEL = "small";
+          ASR_QUANTIZATION = "int8";
+          MODEL_IDLE_TIMEOUT = "300";
+        };
+      };
+
       users.users.tdarr.extraGroups = [ "video" "render" ];
+      users.users.jellyfin.extraGroups = [ "video" "render" ];
 
       users.groups.multimedia = {
         members = [ "vitalya" ];
@@ -67,6 +81,7 @@
 
       systemd.tmpfiles.rules = [
         "d /mnt/media/tdarr-cache 0775 tdarr multimedia -"
+        "d /var/lib/whisper-asr 0755 root root -"
       ];
 
       systemd.services.plex.serviceConfig.CPUWeight = 800;
