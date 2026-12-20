@@ -7,12 +7,12 @@ let
   nodes = {
     applin.tailnetIp = "100.86.54.113";
     porygon.tailnetIp = "100.114.242.59";
-    shinx.tailnetIp = "100.68.131.102";
+    luxray.tailnetIp = "100.68.131.102";
   };
 
   # Every service gets private DNS and a tailnet-only proxy on its node.
   # `exposures` adds optional ingress through Porygon (`public`) or the
-  # Cloudflare tunnel on Shinx (`cloudflare`).
+  # Cloudflare tunnel on Luxray (`cloudflare`).
   services = {
     foundry = {
       node = "porygon";
@@ -27,64 +27,64 @@ let
     };
 
     ha = {
-      node = "shinx";
+      node = "luxray";
       # Fixed by Home Assistant's host-networked container setup.
       port = 8123;
       exposures = [ "cloudflare" ];
     };
     plex = {
-      node = "shinx";
+      node = "luxray";
       # Fixed upstream; the NixOS module has no port option.
       port = 32400;
     };
     immich = {
-      node = "shinx";
+      node = "luxray";
       port = 2283;
     };
     paperless = {
-      node = "shinx";
+      node = "luxray";
       port = 28981;
     };
     jellyfin = {
-      node = "shinx";
+      node = "luxray";
       # Fixed upstream; the NixOS module has no port option.
       port = 8096;
     };
     sonarr = {
-      node = "shinx";
+      node = "luxray";
       port = 8989;
     };
     radarr = {
-      node = "shinx";
+      node = "luxray";
       port = 7878;
     };
     prowlarr = {
-      node = "shinx";
+      node = "luxray";
       port = 9696;
     };
     bazarr = {
-      node = "shinx";
+      node = "luxray";
       port = 6767;
     };
     tdarr = {
-      node = "shinx";
+      node = "luxray";
       port = 8265;
     };
     torrent = {
-      node = "shinx";
+      node = "luxray";
       port = 8080;
     };
     paperless-ai = {
-      node = "shinx";
+      node = "luxray";
       port = 3000;
     };
     trmnl = {
-      node = "shinx";
+      node = "luxray";
       port = 4567;
       exposures = [ "cloudflare" ];
     };
     miniflux = {
-      node = "shinx";
+      node = "luxray";
       port = 8401;
       exposures = [ "cloudflare" ];
     };

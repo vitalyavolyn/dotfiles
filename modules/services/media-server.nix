@@ -73,7 +73,6 @@
       systemd.services.flaresolverr.serviceConfig.CPUWeight = 15;
       systemd.services.qbittorrent.serviceConfig.UMask = "0002";
       systemd.services.tdarr-node-local = {
-        environment.LIBVA_DRIVER_NAME = "iHD";
         serviceConfig = {
           CPUWeight = 20;
           Nice = 10;

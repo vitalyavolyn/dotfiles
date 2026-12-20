@@ -12,7 +12,7 @@ in
       ensureDBOwnership = true;
     }];
     settings.listen_addresses = lib.mkForce
-      "localhost,${homelab.nodes.shinx.tailnetIp}";
+      "localhost,${homelab.nodes.luxray.tailnetIp}";
     authentication = lib.mkAfter ''
       host ${developmentDatabase} ${developmentDatabase} ${homelab.nodes.applin.tailnetIp}/32 trust
     '';

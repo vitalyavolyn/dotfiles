@@ -1,9 +1,9 @@
 { den, inputs, ... }:
 
 {
-  den.hosts.x86_64-linux.shinx.users.vitalya = { };
+  den.hosts.x86_64-linux.luxray.users.vitalya = { };
 
-  den.aspects.shinx = {
+  den.aspects.luxray = {
     includes = with den.aspects; [
       base-linux
       server-tuning
@@ -37,7 +37,8 @@
         imports = with inputs.nixos-hardware.nixosModules; [
           ./hardware-configuration.nix
           ./dev-db.nix
-          common-cpu-intel
+          common-cpu-amd
+          common-gpu-amd
           common-pc-ssd
         ];
 
@@ -66,10 +67,10 @@
         services.cloudflared.eepoTunnel = {
           tunnelId = "ce5aebf4-adc5-4c20-85e2-d086c3f79079";
           credentialsFile = config.age.secrets.cloudflared-credentials.path;
-          ingress = homelab.cloudflareIngressFor "shinx";
+          ingress = homelab.cloudflareIngressFor "luxray";
         };
 
-        services.nginx.virtualHosts = homelab.privateVirtualHostsFor "shinx";
+        services.nginx.virtualHosts = homelab.privateVirtualHostsFor "luxray";
 
         age.secrets.cloudflared-credentials.file = ../../secrets/cloudflared-credentials.age;
 
@@ -84,10 +85,6 @@
         };
 
         services.tailscale.driveShares.media = "/mnt/media/downloads";
-
-        boot.blacklistedKernelModules = [ "iwlwifi" ];
-
-        services.thermald.enable = true;
 
         system.stateVersion = "23.11";
       };
