@@ -48,7 +48,7 @@
           DB_CONNECTION = "sqlite";
           DB_DATABASE = "database/storage/database.sqlite";
           PHP_OPCACHE_ENABLE = "1";
-          REGISTRATION_ENABLED = "1";
+          REGISTRATION_ENABLED = "0";
           # Blade auto-disables once there are 2+ users.
           INSECURE_BLADE_ALLOW_PHP_EXECUTION = "true";
           # TLS is terminated upstream (Cloudflare tunnel / nginx); the
@@ -59,6 +59,11 @@
         };
         ports = [ "127.0.0.1:${toString (inputs.self.lib.homelab.portFor "trmnl")}:8080" ];
         extraOptions = [ "--env-file=${envFile}" ];
+      };
+
+      systemd.services.podman-larapaper = {
+        after = [ "network-online.target" ];
+        wants = [ "network-online.target" ];
       };
     };
 }

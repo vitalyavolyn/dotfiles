@@ -66,6 +66,11 @@ let
       node = "luxray";
       port = 6767;
     };
+    seerr = {
+      node = "luxray";
+      port = 5055;
+      exposures = [ "cloudflare" ];
+    };
     tdarr = {
       node = "luxray";
       port = 8265;

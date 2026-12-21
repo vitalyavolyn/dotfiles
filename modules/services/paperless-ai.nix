@@ -13,5 +13,10 @@
         "--pull=newer"
       ];
     };
+
+    systemd.services.podman-paperless-ai = {
+      after = [ "network-online.target" ];
+      wants = [ "network-online.target" ];
+    };
   };
 }

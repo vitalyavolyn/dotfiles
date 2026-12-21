@@ -86,6 +86,25 @@
 
         services.tailscale.driveShares.media = "/mnt/media/downloads";
 
+        systemd.services = builtins.listToAttrs (map
+          (name: {
+            inherit name;
+            value.unitConfig.RequiresMountsFor = [ "/mnt/media" ];
+          })
+          [
+            "plex"
+            "jellyfin"
+            "sonarr"
+            "radarr"
+            "bazarr"
+            "qbittorrent"
+            "tdarr-server"
+            "tdarr-node-local"
+            "immich-server"
+            "podman-homeassistant"
+            "podman-paperless-ai"
+          ]);
+
         system.stateVersion = "23.11";
       };
 

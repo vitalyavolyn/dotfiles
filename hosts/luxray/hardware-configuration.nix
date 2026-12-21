@@ -28,11 +28,7 @@
   fileSystems."/mnt/media" = {
     device = "/dev/disk/by-label/media";
     fsType = "ext4";
-    options = [
-      "users"
-      "user"
-      "nofail"
-    ];
+    options = [ "nofail" ];
   };
 
   networking.useDHCP = lib.mkDefault true;

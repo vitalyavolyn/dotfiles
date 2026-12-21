@@ -2,16 +2,6 @@
 
 {
   den.aspects.zed.homeManager = { pkgs, ... }:
-    let
-      nilFormatter = pkgs.writeShellScript "nil-nix-fmt" ''
-        set -euo pipefail
-        tmp=$(${pkgs.coreutils}/bin/mktemp --suffix=.nix)
-        trap '${pkgs.coreutils}/bin/rm -f "$tmp"' EXIT
-        ${pkgs.coreutils}/bin/cat > "$tmp"
-        ${pkgs.nix}/bin/nix fmt "$tmp" >/dev/null 2>&1
-        ${pkgs.coreutils}/bin/cat "$tmp"
-      '';
-    in
     {
       programs.zed-editor = {
         enable = true;
@@ -95,7 +85,7 @@
           git_panel.dock = "left";
           lsp.nil.settings = {
             nix.flake.autoArchive = true;
-            formatting.command = [ "${nilFormatter}" ];
+            formatting.command = [ "${pkgs.nixpkgs-fmt}/bin/nixpkgs-fmt" ];
           };
         };
       };

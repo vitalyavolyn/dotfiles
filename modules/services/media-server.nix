@@ -24,6 +24,10 @@
           group = "multimedia";
           settings.general.port = portFor "bazarr";
         };
+        seerr = {
+          enable = true;
+          port = portFor "seerr";
+        };
         prowlarr = {
           enable = true;
           settings.server.port = portFor "prowlarr";
@@ -72,6 +76,7 @@
         };
       };
 
+      users.users.plex.extraGroups = [ "video" "render" ];
       users.users.tdarr.extraGroups = [ "video" "render" ];
       users.users.jellyfin.extraGroups = [ "video" "render" ];
 
@@ -87,6 +92,10 @@
       systemd.services.plex.serviceConfig.CPUWeight = 800;
       systemd.services.flaresolverr.serviceConfig.CPUWeight = 15;
       systemd.services.qbittorrent.serviceConfig.UMask = "0002";
+      systemd.services.podman-whisper-asr = {
+        after = [ "network-online.target" ];
+        wants = [ "network-online.target" ];
+      };
       systemd.services.tdarr-node-local = {
         serviceConfig = {
           CPUWeight = 20;

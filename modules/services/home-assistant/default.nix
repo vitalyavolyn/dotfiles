@@ -24,7 +24,7 @@
         };
 
         virtualisation.oci-containers.containers."homeassistant" = {
-          volumes = cfg.volumes ++ lib.optionals cfg.addDbusVolume [ "/run/dbus:/run/dbus:ro" ] ++ [ "/etc/home-assistant-patches:/patches" ];
+          volumes = cfg.volumes ++ lib.optionals cfg.addDbusVolume [ "/run/dbus:/run/dbus:ro" ] ++ [ "/etc/home-assistant-patches:/patches:ro" ];
           environment.TZ = config.time.timeZone;
           image = "ghcr.io/home-assistant/home-assistant:stable";
           extraOptions = [
@@ -37,6 +37,11 @@
         };
 
         networking.firewall.allowedTCPPorts = [ 8123 ];
+
+        systemd.services.podman-homeassistant = {
+          after = [ "network-online.target" ];
+          wants = [ "network-online.target" ];
+        };
       };
     };
 }

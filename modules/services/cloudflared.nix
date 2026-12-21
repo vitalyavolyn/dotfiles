@@ -37,6 +37,11 @@
             default = "http_status:404";
           };
         };
+
+        systemd.services."cloudflared-tunnel-${cfg.tunnelId}" = {
+          after = [ "network-online.target" ];
+          wants = [ "network-online.target" ];
+        };
       };
     };
 }
