@@ -5,3 +5,4 @@
 - `porygon` - a free Oracle ARM Ampere A1 Compute instance, used mainly for minecraft
 - `applin` - MacBook Air (M3)
 - `tynamo` - ASUS ROG FLOW X13, [probe](https://linux-hardware.org/?probe=a723a6a441)
+- `whismur` - Yandex Station Mini smart speaker, Nix + `s6-rc` custom ROM, [useless probe](https://linux-hardware.org/?probe=1e1ba5e510)

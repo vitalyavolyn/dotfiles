@@ -84,6 +84,8 @@
       url = "github:vikingnope/helium-browser-nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nixpkgs-25-11.url = "github:NixOS/nixpkgs/nixos-25.11";
   };
 
   outputs = inputs:
