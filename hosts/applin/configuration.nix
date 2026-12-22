@@ -33,6 +33,7 @@
           "bitwarden"
           "cyberduck"
           "wireshark-app"
+          "plex"
 
           # TODO: cross platform logitech module
           "logi-options+"
