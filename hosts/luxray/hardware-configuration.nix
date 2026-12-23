@@ -13,6 +13,7 @@
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/0b07ada2-abb4-4044-b1c6-5c614355f4bb";
     fsType = "ext4";
+    options = [ "noatime" ];
   };
 
   fileSystems."/boot" = {
@@ -28,7 +29,7 @@
   fileSystems."/mnt/media" = {
     device = "/dev/disk/by-label/media";
     fsType = "ext4";
-    options = [ "nofail" ];
+    options = [ "nofail" "noatime" ];
   };
 
   networking.useDHCP = lib.mkDefault true;
@@ -41,4 +42,8 @@
   };
 
   hardware.bluetooth.enable = true;
+
+  services.udev.extraRules = ''
+    ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ATTRS{model}=="*SA400S37960G*", ATTR{queue/rotational}="0"
+  '';
 }

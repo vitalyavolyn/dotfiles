@@ -6,7 +6,6 @@
   den.aspects.luxray = {
     includes = with den.aspects; [
       base-linux
-      server-tuning
       avahi
       immich
       media-server
@@ -41,6 +40,18 @@
           common-gpu-amd
           common-pc-ssd
         ];
+
+        boot.kernel.sysctl = {
+          "vm.watermark_scale_factor" = 125;
+          "vm.watermark_boost_factor" = 0;
+        };
+
+        nix.daemonCPUSchedPolicy = "idle";
+
+        services.postgresql.settings = {
+          random_page_cost = 1.1;
+          effective_io_concurrency = 200;
+        };
 
         services.immich.mediaLocation = "/mnt/media/immich";
         services.home-assistant-container.volumes = [ "/mnt/media/home-assistant:/config" ];

@@ -1,7 +1,7 @@
 { inputs, ... }:
 
 {
-  den.aspects.media-server.nixos = { ... }:
+  den.aspects.media-server.nixos = { config, lib, pkgs, ... }:
     let
       inherit (inputs.self.lib.homelab) portFor;
     in
@@ -64,9 +64,9 @@
       };
 
       virtualisation.oci-containers.containers."whisper-asr" = {
-        autoStart = true;
+        autoStart = false;
         image = "docker.io/onerahmet/openai-whisper-asr-webservice:latest";
-        ports = [ "127.0.0.1:9000:9000" ];
+        ports = [ "127.0.0.1:9001:9000" ];
         volumes = [ "/var/lib/whisper-asr:/root/.cache" ];
         environment = {
           ASR_ENGINE = "faster_whisper";
@@ -95,6 +95,21 @@
       systemd.services.podman-whisper-asr = {
         after = [ "network-online.target" ];
         wants = [ "network-online.target" ];
+        unitConfig.StopWhenUnneeded = true;
+      };
+      systemd.sockets.whisper-asr-proxy = {
+        wantedBy = [ "sockets.target" ];
+        listenStreams = [ "127.0.0.1:9000" ];
+      };
+      systemd.services.whisper-asr-proxy = {
+        requires = [ "podman-whisper-asr.service" "whisper-asr-proxy.socket" ];
+        after = [ "podman-whisper-asr.service" "whisper-asr-proxy.socket" ];
+        serviceConfig = {
+          Type = "notify";
+          TimeoutStartSec = 180;
+          ExecStartPre = "${lib.getExe pkgs.curl} -sf -o /dev/null --max-time 5 --retry 150 --retry-delay 1 --retry-all-errors http://127.0.0.1:9001/docs";
+          ExecStart = "${config.systemd.package}/lib/systemd/systemd-socket-proxyd --exit-idle-time=5min 127.0.0.1:9001";
+        };
       };
       systemd.services.tdarr-node-local = {
         serviceConfig = {

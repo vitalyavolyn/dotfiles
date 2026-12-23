@@ -131,7 +131,7 @@ let
   };
 
   privateVirtualHost = backend: publicVirtualHost backend // {
-    extraConfig = "allow 100.0.0.0/8; deny all;";
+    extraConfig = "allow 100.64.0.0/10; deny all;";
   };
 in
 {

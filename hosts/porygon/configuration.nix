@@ -6,7 +6,6 @@
   den.aspects.porygon = {
     includes = with den.aspects; [
       base-linux
-      server-tuning
       shadowsocks
       tailscale
       foundry

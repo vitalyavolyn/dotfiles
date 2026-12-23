@@ -42,12 +42,6 @@
 
         services.logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
 
-        # Reduce NVMe read-ahead from 128 KB to 8 KB to avoid page-cache churn
-        # and read amplification when running large mmapped LLMs on 16 GB RAM.
-        services.udev.extraRules = ''
-          ACTION=="add|change", KERNEL=="nvme[0-9]n[0-9]", ATTR{queue/read_ahead_kb}="8"
-        '';
-
         networking = {
           networkmanager.enable = true;
           firewall.enable = false;
@@ -73,7 +67,10 @@
         # event was observed to leave the fix un-applied for extended periods.
         systemd.services.tailscale-local-route-fix = {
           description = "Ensure home LAN route takes precedence over tailscale subnet route";
-          serviceConfig.Type = "oneshot";
+          serviceConfig = {
+            Type = "oneshot";
+            LogLevelMax = "notice";
+          };
           path = with pkgs; [ iproute2 gnugrep gnused ];
           script = ''
             set -eu
