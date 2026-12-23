@@ -32,6 +32,7 @@
             "--pull=newer"
             "--cap-add=NET_ADMIN"
             "--cap-add=NET_RAW"
+            "--cgroups=split"
           ];
           entrypoint = "/patches/start.sh";
         };
