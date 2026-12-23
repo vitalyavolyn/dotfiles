@@ -6,7 +6,7 @@
   den.aspects.porygon = {
     includes = with den.aspects; [
       base-linux
-      shadowsocks
+      xray
       tailscale
       foundry
       podman
@@ -29,6 +29,11 @@
         imports = [ ./hardware-configuration.nix ];
 
         nix.daemonCPUSchedPolicy = "idle";
+
+        services.xray = {
+          directHost = homelab.domainFor "git";
+          cdnHost = homelab.domainFor "static";
+        };
 
         services.foundryvtt.hostName = homelab.domainFor "foundry";
         services.forgejo.stateDir = "/mnt/extra/forgejo";
