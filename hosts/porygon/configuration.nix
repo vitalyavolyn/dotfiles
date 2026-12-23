@@ -58,7 +58,6 @@
 
         services.tailscale.router.exitNode = true;
 
-        services.nginx.clientMaxBodySize = "100m";
         services.nginx.virtualHosts = lib.recursiveUpdate
           ({
             "porygon.vitalya.me" = {

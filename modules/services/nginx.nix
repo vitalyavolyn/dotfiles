@@ -6,6 +6,7 @@
       enable = true;
       recommendedProxySettings = true;
       recommendedTlsSettings = true;
+      clientMaxBodySize = "100m";
       resolver.addresses = [ "100.100.100.100" ];
     };
 

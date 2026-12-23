@@ -31,9 +31,7 @@
 
   hardware.bluetooth.enable = true;
 
-  nixpkgs.config.packageOverrides = pkgs: {
-    vaapiIntel = pkgs.vaapiIntel.override { enableHybridCodec = true; };
-  };
+  hardware.intelgpu.enableHybridCodec = true;
 
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME = "iHD";
