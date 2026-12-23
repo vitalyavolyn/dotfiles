@@ -31,10 +31,7 @@
         useUserPackages = true;
       };
 
-      environment.variables = {
-        FLAKE = "/Users/vitalya/dotfiles";
-        NH_FLAKE = "/Users/vitalya/dotfiles";
-      };
+      programs.nh.flake = "/Users/vitalya/dotfiles";
     };
 
     homeManager.imports = [ inputs.mac-app-util.homeManagerModules.default ];

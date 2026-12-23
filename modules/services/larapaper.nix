@@ -1,40 +1,21 @@
 { inputs, ... }:
 
 {
-  den.aspects.larapaper.nixos = { ... }:
+  den.aspects.larapaper.nixos = { config, ... }:
     let
       stateDir = "/var/lib/larapaper";
-      envFile = "/etc/larapaper/env";
     in
     {
+      age.secrets.larapaper-env.file = ../../secrets/larapaper-env.age;
+
       systemd.tmpfiles.rules = [
         # Owned by uid/gid 82 to match the container's internal www-data user
         # (rootful podman maps container UIDs 1:1 to host UIDs).
         "d ${stateDir}/database 0770 82 82 -"
         "d ${stateDir}/storage 0770 82 82 -"
-        "d /etc/larapaper 0750 root root -"
       ];
 
-      systemd.services.larapaper-init-env = {
-        description = "Generate LaraPaper APP_KEY if missing";
-        before = [ "podman-larapaper.service" ];
-        requiredBy = [ "podman-larapaper.service" ];
-        serviceConfig = {
-          Type = "oneshot";
-          RemainAfterExit = true;
-        };
-        script = ''
-          set -euo pipefail
-          umask 077
-          if [ ! -f ${envFile} ]; then
-            key="base64:$(head -c 32 /dev/urandom | base64)"
-            echo "APP_KEY=$key" > ${envFile}
-          fi
-        '';
-      };
-
       virtualisation.oci-containers.containers."larapaper" = {
-        autoStart = true;
         image = "ghcr.io/usetrmnl/larapaper:latest";
         pull = "newer";
         volumes = [
@@ -58,12 +39,7 @@
           TRUSTED_PROXIES = "*";
         };
         ports = [ "127.0.0.1:${toString (inputs.self.lib.homelab.portFor "trmnl")}:8080" ];
-        extraOptions = [ "--env-file=${envFile}" ];
-      };
-
-      systemd.services.podman-larapaper = {
-        after = [ "network-online.target" ];
-        wants = [ "network-online.target" ];
+        environmentFiles = [ config.age.secrets.larapaper-env.path ];
       };
     };
 }

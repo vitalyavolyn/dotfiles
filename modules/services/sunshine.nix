@@ -78,22 +78,22 @@
     {
       services.sunshine = {
         enable = true;
-        autoStart = true;
         capSysAdmin = true;
+
+        settings.global_prep_cmd = builtins.toJSON displayPrep;
 
         applications = {
           apps = [
             {
               name = "Desktop";
               image-path = "desktop.png";
-              prep-cmd = displayPrep;
             }
             {
               name = "Steam Big Picture";
               detached = [
                 "${sunshineSteam} steam://open/bigpicture"
               ];
-              prep-cmd = displayPrep ++ [
+              prep-cmd = [
                 {
                   do = "";
                   undo = "${sunshineSteam} steam://close/bigpicture";

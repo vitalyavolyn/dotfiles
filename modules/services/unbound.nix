@@ -52,29 +52,31 @@
           enable = true;
           settings = {
             server = {
-              interface = lib.mkForce ([ "127.0.0.1" "::1" ] ++ cfg.interfaces);
-              ip-freebind = true;
+              interface = [ "127.0.0.1" "::1" ] ++ cfg.interfaces;
               access-control = [ "100.64.0.0/10 allow" "127.0.0.0/8 allow" ];
               local-data = cfg.localData;
             };
 
+            # Resolve CNAME targets (*.ts.net) via Tailscale's internal DNS
             forward-zone = [
-              # Resolve CNAME targets (*.ts.net) via Tailscale's internal DNS
               {
                 name = "${cfg.tailnetName}.";
                 forward-addr = "100.100.100.100";
               }
-              # Forward public eepo.boo queries to Cloudflare's authoritative NS
+            ];
+
+            # Send public eepo.boo queries to Cloudflare's authoritative NS
+            stub-zone = [
               {
                 name = "eepo.boo.";
-                forward-addr = cfg.cloudflareNs;
+                stub-addr = cfg.cloudflareNs;
               }
             ];
           };
         };
 
         systemd.services.unbound = {
-          after = [ "tailscaled.service" "tailscaled-autoconnect.service" ];
+          after = [ "tailscaled.service" ];
           wants = [ "tailscaled.service" ];
         };
       };

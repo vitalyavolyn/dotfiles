@@ -32,15 +32,9 @@
           pkgs.gnomeExtensions.tailscale-qs
         ];
 
-        services.udev.packages = with pkgs; [
-          gnome-settings-daemon
-        ];
-
         environment.gnome.excludePackages = with pkgs; [
           gnome-tour
-          gnome-terminal
           epiphany
-          evince
           gnome-connections
           gnome-music
         ];

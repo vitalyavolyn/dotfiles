@@ -92,9 +92,12 @@
       systemd.services.plex.serviceConfig.CPUWeight = 800;
       systemd.services.flaresolverr.serviceConfig.CPUWeight = 15;
       systemd.services.qbittorrent.serviceConfig.UMask = "0002";
+      systemd.services.sonarr.serviceConfig.UMask = lib.mkForce "0002";
+      systemd.services.radarr.serviceConfig.UMask = lib.mkForce "0002";
+      systemd.services.bazarr.serviceConfig.UMask = "0002";
+      systemd.services.tdarr-server.serviceConfig.UMask = "0002";
       systemd.services.podman-whisper-asr = {
-        after = [ "network-online.target" ];
-        wants = [ "network-online.target" ];
+        restartIfChanged = false;
         unitConfig.StopWhenUnneeded = true;
       };
       systemd.sockets.whisper-asr-proxy = {
@@ -115,6 +118,7 @@
         serviceConfig = {
           CPUWeight = 20;
           Nice = 10;
+          UMask = "0002";
         };
       };
     };

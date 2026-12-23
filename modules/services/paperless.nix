@@ -2,13 +2,9 @@
 
 {
   den.aspects.paperless.nixos = { config, lib, pkgs, ... }: {
-    age.secrets.paperless-password = {
-      file = ../../secrets/paperless-password.age;
-      owner = config.services.paperless.user;
-      group = config.services.paperless.user;
-    };
+    age.secrets.paperless-password.file = ../../secrets/paperless-password.age;
 
-    # Host must set: settings.PAPERLESS_URL
+    # Host must set: domain
     services.paperless = {
       enable = true;
       # them useless tests run forever

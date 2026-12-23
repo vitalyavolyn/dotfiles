@@ -6,7 +6,6 @@
   den.aspects.celebi = {
     includes = with den.aspects; [
       desktop-gnome
-      gnome-xrdp
       tailscale
       dev
       spotify

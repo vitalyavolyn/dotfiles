@@ -27,22 +27,19 @@
           volumes = cfg.volumes ++ lib.optionals cfg.addDbusVolume [ "/run/dbus:/run/dbus:ro" ] ++ [ "/etc/home-assistant-patches:/patches:ro" ];
           environment.TZ = config.time.timeZone;
           image = "ghcr.io/home-assistant/home-assistant:stable";
+          pull = "newer";
+          networks = [ "host" ];
+          capabilities = {
+            NET_ADMIN = true;
+            NET_RAW = true;
+          };
           extraOptions = [
-            "--network=host"
-            "--pull=newer"
-            "--cap-add=NET_ADMIN"
-            "--cap-add=NET_RAW"
             "--cgroups=split"
           ];
           entrypoint = "/patches/start.sh";
         };
 
         networking.firewall.allowedTCPPorts = [ 8123 ];
-
-        systemd.services.podman-homeassistant = {
-          after = [ "network-online.target" ];
-          wants = [ "network-online.target" ];
-        };
       };
     };
 }

@@ -29,10 +29,7 @@
         useUserPackages = true;
       };
 
-      environment.variables = {
-        FLAKE = "/etc/nixos";
-        NH_FLAKE = "/etc/nixos";
-      };
+      programs.nh.flake = "/etc/nixos";
 
       zramSwap = {
         enable = true;

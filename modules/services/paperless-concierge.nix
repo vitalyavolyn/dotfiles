@@ -4,6 +4,7 @@
   den.aspects.paperless-concierge.nixos = { config, lib, pkgs, ... }:
     let
       cfg = config.services.paperless-concierge;
+      dataDir = "/var/lib/paperless-concierge";
       defaultPackage = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.paperless-concierge;
     in
     {
@@ -18,12 +19,6 @@
           type = lib.types.str;
           default = "paperless-concierge";
           description = "Group under which the service runs.";
-        };
-
-        dataDir = lib.mkOption {
-          type = lib.types.path;
-          default = "/var/lib/paperless-concierge";
-          description = "Directory for application data.";
         };
 
         envFile = lib.mkOption {
@@ -61,16 +56,10 @@
         users.users.${cfg.user} = {
           isSystemUser = true;
           group = cfg.group;
-          home = cfg.dataDir;
+          home = dataDir;
         };
 
         users.groups.${cfg.group} = { };
-
-        systemd.tmpfiles.settings."10-paperless-concierge".${cfg.dataDir}.d = {
-          mode = "0700";
-          user = cfg.user;
-          group = cfg.group;
-        };
 
         systemd.services.paperless-concierge = {
           description = "Paperless Concierge Telegram Bot";
@@ -82,7 +71,9 @@
             Type = "simple";
             User = cfg.user;
             Group = cfg.group;
-            WorkingDirectory = cfg.dataDir;
+            StateDirectory = "paperless-concierge";
+            StateDirectoryMode = "0700";
+            WorkingDirectory = dataDir;
             ExecStart = cfg.execStart;
             Restart = "on-failure";
             RestartSec = 5;
@@ -90,7 +81,6 @@
             NoNewPrivileges = true;
             ProtectSystem = "strict";
             ProtectHome = true;
-            ReadWritePaths = [ cfg.dataDir ];
             PrivateTmp = true;
             ProtectKernelTunables = true;
             ProtectKernelModules = true;

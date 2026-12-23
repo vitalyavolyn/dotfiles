@@ -50,7 +50,7 @@
 
         services.immich.mediaLocation = "/mnt/media/immich";
         services.home-assistant-container.volumes = [ "/mnt/media/home-assistant:/config" ];
-        services.paperless.settings.PAPERLESS_URL = homelab.urlFor "paperless";
+        services.paperless.domain = homelab.domainFor "paperless";
 
         # x86_64 runner, kept separate from porygon's ARM runner so
         # amd64-only jobs (image publishing) can target it specifically.
@@ -65,10 +65,8 @@
           };
         };
 
-        services.paperless-concierge = {
-          # TODO: why is this not in secrets?
-          envFile = "/etc/paperless-concierge/.env";
-        };
+        age.secrets.paperless-concierge-env.file = ../../secrets/paperless-concierge-env.age;
+        services.paperless-concierge.envFile = config.age.secrets.paperless-concierge-env.path;
 
         services.cloudflared.eepoTunnel = {
           tunnelId = "ce5aebf4-adc5-4c20-85e2-d086c3f79079";

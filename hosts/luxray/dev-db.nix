@@ -20,7 +20,7 @@ in
 
   systemd.services.postgres-wait = {
     description = "Wait for Tailscale before PostgreSQL";
-    after = [ "tailscaled.service" "tailscaled-autoconnect.service" ];
+    after = [ "tailscaled.service" ];
     wants = [ "tailscaled.service" ];
     path = [ config.services.tailscale.package pkgs.jq ];
     serviceConfig = {

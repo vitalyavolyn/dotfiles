@@ -39,12 +39,10 @@
           {
             services.tailscale = {
               enable = true;
+              openFirewall = true;
               extraSetFlags = [ "--operator=vitalya" ];
             };
-            networking = {
-              firewall.trustedInterfaces = [ "tailscale0" ];
-              firewall.allowedUDPPorts = [ cfg.port ];
-            };
+            networking.firewall.trustedInterfaces = [ "tailscale0" ];
           }
 
           (lib.mkIf (cfg.router.exitNode || cfg.router.advertiseRoutes != [ ]) (
@@ -56,7 +54,6 @@
             in
             {
               services.tailscale = {
-                extraUpFlags = routeFlags;
                 extraSetFlags = routeFlags;
                 useRoutingFeatures = "both";
               };
@@ -83,7 +80,7 @@
           (lib.mkIf (cfg.driveShares != { }) {
             systemd.services.tailscale-taildrive = {
               description = "Reconcile Taildrive shares";
-              after = [ "tailscaled.service" "tailscaled-autoconnect.service" ];
+              after = [ "tailscaled.service" ];
               wants = [ "tailscaled.service" ];
               wantedBy = [ "multi-user.target" ];
               path = [ cfg.package pkgs.gawk pkgs.jq ];

@@ -17,9 +17,6 @@
     ];
 
     # i hate networking
-    networking.firewall.extraCommands = ''
-      iptables -A nixos-fw -p tcp -s 10.88.0.0/16 -j nixos-fw-accept
-      iptables -A nixos-fw -p tcp -s 10.89.0.0/16 -j nixos-fw-accept
-    '';
+    networking.firewall.trustedInterfaces = [ "podman+" ];
   };
 }

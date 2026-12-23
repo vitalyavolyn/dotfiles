@@ -26,4 +26,9 @@ in
 
   # Forgejo Actions runner registration token for the x86_64 runner on luxray
   "forgejo-runner-token-shinx.age".publicKeys = vitalya ++ [ luxray ];
+
+  "miniflux-admin.age".publicKeys = vitalya ++ [ luxray ];
+  "larapaper-env.age".publicKeys = vitalya ++ [ luxray ];
+  "paperless-concierge-env.age".publicKeys = vitalya ++ [ luxray ];
+  "umami-app-secret.age".publicKeys = vitalya ++ [ porygon ];
 }

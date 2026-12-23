@@ -3,7 +3,7 @@
 {
   den.aspects.darwin = {
     darwin = { pkgs, ... }: {
-      environment.systemPackages = [ pkgs.nh ];
+      programs.nh.enable = true;
 
       security.pam.services.sudo_local.touchIdAuth = true;
       system.defaults.NSGlobalDomain.ApplePressAndHoldEnabled = false;

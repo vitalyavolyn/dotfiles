@@ -15,7 +15,6 @@ in
         extraDomainNames = [ "*.${domain}" ];
         dnsProvider = "cloudflare";
         dnsResolver = "1.1.1.1:53";
-        webroot = null;
         environmentFile = config.age.secrets.cloudflare-acme.path;
       };
     };
