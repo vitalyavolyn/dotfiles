@@ -21,6 +21,11 @@
       };
     };
 
+    systemd.services.shadowsocks-libev = {
+      after = [ "network-online.target" ];
+      wants = [ "network-online.target" ];
+    };
+
     networking.firewall = {
       allowedTCPPorts = [ config.services.shadowsocks.port ];
       allowedUDPPorts = [ config.services.shadowsocks.port ];
