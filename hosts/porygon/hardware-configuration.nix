@@ -28,7 +28,7 @@
       options = [ "fmask=0022" "dmask=0022" ];
     };
 
-  swapDevices = [ ];
+  swapDevices = [{ device = "/mnt/extra/swapfile"; size = 8192; }];
 
   fileSystems."/mnt/extra" =
     {
@@ -48,4 +48,8 @@
   # networking.interfaces.eth0.useDHCP = lib.mkDefault true;
 
   nixpkgs.hostPlatform = lib.mkDefault "aarch64-linux";
+
+  services.udev.extraRules = ''
+    ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/scheduler}="none"
+  '';
 }

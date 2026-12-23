@@ -12,7 +12,6 @@ let
     };
 
     nixpkgs.config.allowUnfree = true;
-    nixpkgs.config.nvidia.acceptLicense = true;
   };
 in
 {

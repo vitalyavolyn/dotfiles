@@ -9,7 +9,7 @@
     nixos = {
       users.users.${user.userName} = {
         # wheel/networkmanager come from Den's primary-user battery.
-        extraGroups = [ "docker" "video" "input" "audio" ];
+        extraGroups = [ "video" "input" "audio" ];
         createHome = true;
       };
 

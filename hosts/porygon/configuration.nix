@@ -18,7 +18,7 @@
       nginx
       umami
       claude-code
-      codex-cli
+      # codex-cli
     ];
 
     nixos = { lib, pkgs, ... }:
@@ -42,10 +42,7 @@
           ROOT_URL = "${homelab.urlFor "git"}/";
           SSH_DOMAIN = homelab.domainFor "git";
         };
-        services.postgresql = {
-          enable = true;
-          dataDir = "/mnt/extra/postgresql";
-        };
+        services.postgresql.dataDir = "/mnt/extra/postgresql";
 
         services.forgejo-runner.instances.default.settings.server.connections.default = {
           url = "${homelab.urlFor "git"}/";
@@ -116,12 +113,6 @@
         networking = {
           firewall.enable = true;
         };
-
-        swapDevices = [{ device = "/mnt/extra/swapfile"; size = 8192; }];
-
-        services.udev.extraRules = ''
-          ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/scheduler}="none"
-        '';
 
         system.stateVersion = "24.05";
       };

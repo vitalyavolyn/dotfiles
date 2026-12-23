@@ -22,7 +22,7 @@
       tailscale
       claude-code
       claude-remote-control
-      codex-cli
+      # codex-cli
       forgejo-runner
     ];
 

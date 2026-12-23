@@ -8,6 +8,8 @@
         enableOnBoot = false;
         autoPrune.enable = true;
       };
+
+      users.users.vitalya.extraGroups = [ "docker" ];
     };
 
     homeManager = { pkgs, ... }: {
