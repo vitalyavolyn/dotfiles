@@ -58,7 +58,7 @@
             server = {
               interface = lib.mkForce ([ "127.0.0.1" "::1" ] ++ cfg.interfaces);
               ip-freebind = true;
-              access-control = [ "100.0.0.0/8 allow" "127.0.0.0/8 allow" ];
+              access-control = [ "100.64.0.0/10 allow" "127.0.0.0/8 allow" ];
               local-data = cfg.localData;
             };
 

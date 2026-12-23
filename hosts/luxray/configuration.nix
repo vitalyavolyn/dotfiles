@@ -41,11 +41,6 @@
           common-pc-ssd
         ];
 
-        boot.kernel.sysctl = {
-          "vm.watermark_scale_factor" = 125;
-          "vm.watermark_boost_factor" = 0;
-        };
-
         nix.daemonCPUSchedPolicy = "idle";
 
         services.postgresql.settings = {

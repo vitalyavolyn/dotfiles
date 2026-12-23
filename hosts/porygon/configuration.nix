@@ -28,6 +28,8 @@
       {
         imports = [ ./hardware-configuration.nix ];
 
+        nix.daemonCPUSchedPolicy = "idle";
+
         services.foundryvtt.hostName = homelab.domainFor "foundry";
         services.forgejo.stateDir = "/mnt/extra/forgejo";
         services.forgejo.settings.server = {
