@@ -134,6 +134,5 @@
       };
 
     darwin.homebrew.casks = [ "tailscale-app" ];
-    embedded.services.tailscale.enable = true;
   };
 }
