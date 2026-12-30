@@ -5,9 +5,10 @@
     home.pointerCursor = {
       enable = true;
       x11.enable = true;
+      gtk.enable = true;
       package = pkgs.paper-icon-theme;
       name = "Paper";
-      size = 16;
+      size = 24;
     };
 
     gtk = {
