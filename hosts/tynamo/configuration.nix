@@ -20,7 +20,7 @@
       vlc
       steam-run
       claude-desktop
-      chatgpt-desktop
+      # chatgpt-desktop
       steam
       sunshine
       logiops
