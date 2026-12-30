@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   den.aspects.claude-remote-control.nixos = { pkgs, ... }: {
@@ -16,7 +16,7 @@
           "HOME=/home/vitalya"
           "PATH=/etc/profiles/per-user/vitalya/bin:/run/current-system/sw/bin:/nix/var/nix/profiles/default/bin"
         ];
-        ExecStart = "${pkgs.claude-code}/bin/claude remote-control --permission-mode auto --spawn=same-dir";
+        ExecStart = "${inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code}/bin/claude remote-control --permission-mode auto --spawn=same-dir";
         Restart = "always";
         RestartSec = 5;
       };

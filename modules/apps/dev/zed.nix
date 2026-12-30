@@ -1,7 +1,10 @@
-{ ... }:
+{ inputs, ... }:
 
 {
-  den.aspects.zed.homeManager = { pkgs, ... }:
+  den.aspects.zed.homeManager = { pkgs, lib, ... }:
+    let
+      llm = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+    in
     {
       programs.zed-editor = {
         enable = true;
@@ -15,11 +18,13 @@
             model_parameters = [ ];
           };
           agent_servers.claude-acp = {
-            type = "registry";
+            type = "custom";
+            command = lib.getExe llm.claude-agent-acp;
             default_config_options.mode = "bypassPermissions";
           };
           agent_servers.codex-acp = {
-            type = "registry";
+            type = "custom";
+            command = lib.getExe llm.codex-acp;
           };
           edit_predictions.provider = "none";
           diff_view_style = "unified";

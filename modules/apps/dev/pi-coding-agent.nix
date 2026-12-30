@@ -1,7 +1,7 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   den.aspects.pi-coding-agent.homeManager = { pkgs, ... }: {
-    home.packages = [ pkgs.pi-coding-agent ];
+    home.packages = [ inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.pi ];
   };
 }
