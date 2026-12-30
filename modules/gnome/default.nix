@@ -11,24 +11,33 @@
       { lib, pkgs, ... }:
       let
         hasAspect = aspect: host.hasAspect aspect;
+
+        # TODO: REMOVE ME
+        pip-on-top = pkgs.gnomeExtensions.pip-on-top.overrideAttrs (old: {
+          nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.jq ];
+          postPatch = (old.postPatch or "") + ''
+            jq '."shell-version" |= (. + ["51"] | unique)' metadata.json > metadata.json.new
+            mv metadata.json.new metadata.json
+          '';
+        });
       in
       {
         services.xserver.enable = true;
         services.displayManager.gdm.enable = true;
         services.desktopManager.gnome.enable = true;
 
-        environment.systemPackages = with pkgs; [
-          gnome-tweaks
+        environment.systemPackages = [
+          pkgs.gnome-tweaks
         ] ++ (with pkgs.gnomeExtensions; [
           appindicator
           caffeine
           screen-rotate
-          wiggle
+          wiggly
           bluetooth-battery-meter
-          search-light
           window-is-ready-remover
+        ]) ++ [
           pip-on-top
-        ]) ++ lib.optionals (hasAspect den.aspects.tailscale) [
+        ] ++ lib.optionals (hasAspect den.aspects.tailscale) [
           pkgs.gnomeExtensions.tailscale-qs
         ];
 

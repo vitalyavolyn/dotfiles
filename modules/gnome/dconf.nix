@@ -57,9 +57,8 @@
                 "appindicatorsupport@rgcjonas.gmail.com"
                 "caffeine@patapon.info"
                 "screen-rotate@shyzus.github.io"
-                "wiggle@mechtifs"
+                "wiggly@mojarch"
                 "Bluetooth-Battery-Meter@maniacx.github.com"
-                "search-light@icedman.github.com"
                 "windowIsReady_Remover@nunofarruca@gmail.com"
                 "pip-on-top@rafostar.github.com"
               ] ++ lib.optionals (hasAspect den.aspects.tailscale) [
@@ -104,12 +103,6 @@
               enable-battery-indicator = false;
               indicator-type = 0;
               popup-in-quick-settings = false;
-            };
-
-            "org/gnome/shell/extensions/search-light" = {
-              shortcut-search = [ "<Super>space" ];
-              border-radius = 3.0;
-              background-color = lib.gvariant.mkTuple [ 0.0 0.0 0.0 0.5 ];
             };
           };
         };

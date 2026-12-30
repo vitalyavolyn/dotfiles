@@ -64,7 +64,7 @@
         ];
         "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
           binding = "Launch4";
-          command = "asusctl profile -n";
+          command = "asusctl profile next";
           name = "Next fan profile";
         };
         "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1" = {

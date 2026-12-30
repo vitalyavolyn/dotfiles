@@ -80,7 +80,10 @@
         enable = true;
         capSysAdmin = true;
 
-        settings.global_prep_cmd = builtins.toJSON displayPrep;
+        settings = {
+          encoder = "vaapi";
+          global_prep_cmd = builtins.toJSON displayPrep;
+        };
 
         applications = {
           apps = [
@@ -104,6 +107,8 @@
           ];
         };
       };
+
+      systemd.user.services.sunshine.unitConfig.ConditionUser = "vitalya";
 
       # Application undo commands are skipped if Sunshine crashes mid-stream.
       systemd.user.services.sunshine.serviceConfig.ExecStopPost = sunshineDisplayStop;
