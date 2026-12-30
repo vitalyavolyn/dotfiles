@@ -65,7 +65,7 @@
               enableACME = true;
               locations."/" = {
                 return = "200 'hiiii :3'";
-                extraConfig = "add_header Content-Type text/plain;";
+                extraConfig = "types { } default_type text/plain;";
               };
               locations."/cal/radarr" = {
                 proxyPass = "${homelab.backendForService "porygon" "radarr"}/feed/v3/calendar/Radarr.ics";

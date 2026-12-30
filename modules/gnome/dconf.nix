@@ -74,6 +74,7 @@
                 ++ lib.optionals (hasAspect den.aspects.firefox) [ "firefox.desktop" ]
                 ++ lib.optionals (hasAspect den.aspects.helium) [ "helium.desktop" ]
                 ++ lib.optionals (hasAspect den.aspects.zed) [ "dev.zed.Zed.desktop" ]
+                ++ lib.optionals (hasAspect den.aspects.claude-desktop) [ "com.anthropic.Claude.desktop" ]
                 ++ lib.optionals (hasAspect den.aspects.chatgpt-desktop) [ "chatgpt.desktop" ]
                 ++ lib.optionals (hasAspect den.aspects.messaging) [ "org.telegram.desktop.desktop" ]
                 ++ lib.optionals (hasAspect den.aspects.messaging) [ "discord.desktop" ]
