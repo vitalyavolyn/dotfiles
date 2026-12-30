@@ -24,7 +24,6 @@
       steam
       sunshine
       logiops
-      modrinth
     ];
 
     nixos = { pkgs, ... }:
