@@ -1,7 +1,7 @@
 { fetchFromGitHub, python3Packages }:
 
 python3Packages.buildPythonApplication {
-  pname = "paperless-concierge";
+  pname = "paperless-ngx-telegram-concierge";
   version = "0.1.0";
 
   src = fetchFromGitHub {
