@@ -93,6 +93,11 @@ let
       port = 8401;
       exposures = [ "cloudflare" ];
     };
+    id = {
+      node = "luxray";
+      port = 1411;
+      exposures = [ "cloudflare" ];
+    };
     umami = {
       node = "porygon";
       port = 3004;

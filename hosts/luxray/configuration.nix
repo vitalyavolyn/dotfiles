@@ -16,6 +16,7 @@
       paperless-ai
       larapaper
       miniflux
+      pocket-id
       cloudflared
       acme-eepo
       nginx

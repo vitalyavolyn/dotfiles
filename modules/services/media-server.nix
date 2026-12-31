@@ -4,6 +4,12 @@
   den.aspects.media-server.nixos = { config, lib, pkgs, ... }:
     let
       inherit (inputs.self.lib.homelab) portFor;
+
+      # No login from the LAN or the tailnet (100.64.0.0/10).
+      localAuth = {
+        required = "DisabledForLocalAddresses";
+        trustcgnatipaddresses = true;
+      };
     in
     {
       services = {
@@ -13,16 +19,19 @@
           enable = true;
           group = "multimedia";
           settings.server.port = portFor "radarr";
+          settings.auth = localAuth;
         };
         sonarr = {
           enable = true;
           group = "multimedia";
           settings.server.port = portFor "sonarr";
+          settings.auth = localAuth;
         };
         bazarr = {
           enable = true;
           group = "multimedia";
           settings.general.port = portFor "bazarr";
+          settings.auth.type = null;
         };
         seerr = {
           enable = true;
@@ -31,6 +40,7 @@
         prowlarr = {
           enable = true;
           settings.server.port = portFor "prowlarr";
+          settings.auth = localAuth;
         };
         flaresolverr.enable = true;
         qbittorrent = {
@@ -100,9 +110,24 @@
         restartIfChanged = false;
         unitConfig.StopWhenUnneeded = true;
       };
+      # Bazarr keeps finished connections half-open in its pool, and
+      # systemd-socket-proxyd counts those as active, so it never idles out.
+      # nginx fully closes both sides, so let it face Bazarr instead.
+      services.nginx.virtualHosts."whisper-asr" = {
+        listen = [{ addr = "127.0.0.1"; port = 9000; }];
+        locations."/" = {
+          proxyPass = "http://127.0.0.1:9002";
+          extraConfig = ''
+            proxy_request_buffering off;
+            proxy_read_timeout 1h;
+            proxy_send_timeout 1h;
+            client_max_body_size 0;
+          '';
+        };
+      };
       systemd.sockets.whisper-asr-proxy = {
         wantedBy = [ "sockets.target" ];
-        listenStreams = [ "127.0.0.1:9000" ];
+        listenStreams = [ "127.0.0.1:9002" ];
       };
       systemd.services.whisper-asr-proxy = {
         requires = [ "podman-whisper-asr.service" "whisper-asr-proxy.socket" ];

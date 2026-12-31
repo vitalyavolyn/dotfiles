@@ -30,5 +30,7 @@ in
   "miniflux-admin.age".publicKeys = vitalya ++ [ luxray ];
   "larapaper-env.age".publicKeys = vitalya ++ [ luxray ];
   "paperless-concierge-env.age".publicKeys = vitalya ++ [ luxray ];
+  "paperless-oidc.age".publicKeys = vitalya ++ [ luxray ];
+  "pocket-id-encryption-key.age".publicKeys = vitalya ++ [ luxray ];
   "umami-app-secret.age".publicKeys = vitalya ++ [ porygon ];
 }

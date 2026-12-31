@@ -30,6 +30,10 @@
           DB_DATABASE = "database/storage/database.sqlite";
           PHP_OPCACHE_ENABLE = "1";
           REGISTRATION_ENABLED = "0";
+          # OIDC_CLIENT_SECRET is in larapaper-env
+          OIDC_ENABLED = "true";
+          OIDC_ENDPOINT = inputs.self.lib.homelab.urlFor "id";
+          OIDC_CLIENT_ID = "eb24d3c4-2a1d-443d-a73d-a42155bf03ad";
           # Blade auto-disables once there are 2+ users.
           INSECURE_BLADE_ALLOW_PHP_EXECUTION = "true";
           # TLS is terminated upstream (Cloudflare tunnel / nginx); the
