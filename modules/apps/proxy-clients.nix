@@ -11,15 +11,11 @@ in
 
     home = { lib, pkgs, ... }:
       let
-        dnstt = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.dnstt;
+        inherit (inputs.self.packages.${pkgs.stdenv.hostPlatform.system}) dnstt find-ports;
         defaultGateway =
           if pkgs.stdenv.hostPlatform.isDarwin
           then "/sbin/route -n get default | awk '/gateway:/ { print $2 }'"
           else "ip -4 route show default | awk '{ print $3; exit }'";
-        lanAddress =
-          if pkgs.stdenv.hostPlatform.isDarwin
-          then "/usr/sbin/ipconfig getifaddr \"$(/sbin/route -n get default | awk '/interface:/ { print $2 }')\""
-          else "ip -4 route show default | awk '{ for (i = 1; i < NF; i++) if ($i == \"src\") { print $(i + 1); exit } }'";
         dns-tunnel = pkgs.writeShellApplication {
           name = "dns-tunnel";
           runtimeInputs = [ dnstt pkgs.gawk ]
@@ -35,9 +31,6 @@ in
               echo "Port 1080 is already in use. Is dns-tunnel already running?" >&2
               exit 1
             fi
-
-            lan="$(${lanAddress} || true)"
-            lan="''${lan:-127.0.0.1}"
 
             pids=()
             stop() {
@@ -65,7 +58,7 @@ in
                   -o ExitOnForwardFailure=yes \
                   -o ServerAliveInterval=15 \
                   -o PermitLocalCommand=yes \
-                  -o LocalCommand="echo 'Connected. SOCKS5 proxy: 127.0.0.1:1080 here, $lan:1080 on LAN" \
+                  -o LocalCommand="echo 'Connected. SOCKS5 proxy on port 1080'" \
                   vitalya@127.0.0.1 &
                 pids+=("$!")
                 wait "$!" || true
@@ -77,7 +70,7 @@ in
         };
       in
       {
-        home.packages = [ pkgs.xray dnstt dns-tunnel ];
+        home.packages = [ pkgs.xray dnstt dns-tunnel find-ports ];
       };
   };
 }

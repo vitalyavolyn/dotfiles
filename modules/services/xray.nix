@@ -52,6 +52,30 @@
         };
       };
 
+      catchAlls = {
+        tcp = config.networking.firewall.allowedTCPPorts;
+      } // lib.optionalAttrs (cfg.quicPorts != [ ]) {
+        udp = [ 68 ] ++ config.networking.firewall.allowedUDPPorts;
+      };
+      catchAllJump = proto:
+        "PREROUTING -i ${cfg.catchAllInterface} -p ${proto} -m addrtype --dst-type LOCAL -j xray-catch-all-${proto}";
+      removeCatchAll = lib.concatMapStrings
+        (proto: ''
+          iptables -w -t nat -D ${catchAllJump proto} 2>/dev/null || true
+          iptables -w -t nat -F xray-catch-all-${proto} 2>/dev/null || true
+          iptables -w -t nat -X xray-catch-all-${proto} 2>/dev/null || true
+        '') [ "tcp" "udp" ];
+      addCatchAll = lib.concatStrings (lib.mapAttrsToList
+        (proto: usedPorts: ''
+          iptables -w -t nat -N xray-catch-all-${proto}
+          ${lib.concatMapStrings (p: ''
+            iptables -w -t nat -A xray-catch-all-${proto} -p ${proto} --dport ${toString p} -j RETURN
+          '') usedPorts}
+          iptables -w -t nat -A xray-catch-all-${proto} -p ${proto} -j REDIRECT --to-ports 443
+          iptables -w -t nat -A ${catchAllJump proto}
+        '')
+        catchAlls);
+
       template = pkgs.writeText "xray-template.json" (builtins.toJSON settings);
       locationTemplate = pkgs.writeText "xray-nginx-location.conf" ''
         location /@path@ {
@@ -76,6 +100,19 @@
           type = lib.types.listOf lib.types.port;
           default = [ ];
           description = "Additional TCP ports serving the direct host, for networks that filter 443";
+        };
+
+        quicPorts = lib.mkOption {
+          type = lib.types.listOf lib.types.port;
+          default = [ ];
+          description = "UDP ports serving the direct host over HTTP/3";
+        };
+
+        catchAllInterface = lib.mkOption {
+          type = lib.types.nullOr lib.types.str;
+          default = null;
+          description = "Public interface whose unused TCP ports, and UDP ports if quicPorts is set, are redirected to port 443";
+          example = "eth0";
         };
 
         cdnHost = lib.mkOption {
@@ -134,14 +171,17 @@
               ip="$(cat "$dir/ip")"
             fi
 
-            link() { echo "vless://$uuid@$1:$2?encryption=$encryption&security=tls&sni=$3&fp=chrome&alpn=h2&type=xhttp&host=$3&path=%2F$path&mode=$4#$5"; }
+            link() { echo "vless://$uuid@$1:$2?encryption=$encryption&security=tls&sni=$3&fp=chrome&alpn=$6&type=xhttp&host=$3&path=%2F$path&mode=$4#$5"; }
             {
-              link ${cfg.directHost} 443 ${cfg.directHost} auto porygon-direct
-              link ${cfg.cdnHost} 443 ${cfg.cdnHost} packet-up porygon-cloudflare
+              link ${cfg.directHost} 443 ${cfg.directHost} auto porygon-direct h2
+              link ${cfg.cdnHost} 443 ${cfg.cdnHost} packet-up porygon-cloudflare h2
               if [ -n "$ip" ]; then
                 for port in ${toString ([ 443 ] ++ cfg.extraPorts)}; do
-                  link "$ip" "$port" ${cfg.directHost} auto "porygon-ip-$port"
+                  link "$ip" "$port" ${cfg.directHost} auto "porygon-ip-$port" h2
                 done
+                ${lib.concatMapStrings (p: ''
+                  link "$ip" ${toString p} ${cfg.directHost} auto porygon-quic-${toString p} h3
+                '') cfg.quicPorts}
               fi
             } > "$dir/client-links.txt"
           '';
@@ -159,7 +199,12 @@
           after = [ "xray-init.service" ];
         };
 
-        networking.firewall.allowedTCPPorts = cfg.extraPorts;
+        networking.firewall = {
+          allowedTCPPorts = cfg.extraPorts;
+          allowedUDPPorts = cfg.quicPorts;
+          extraCommands = lib.mkIf (cfg.catchAllInterface != null) (removeCatchAll + addCatchAll);
+          extraStopCommands = lib.mkIf (cfg.catchAllInterface != null) removeCatchAll;
+        };
 
         # The wildcard include matches nothing rather than breaking nginx if xray-init fails.
         services.nginx.virtualHosts = {
@@ -168,6 +213,10 @@
               listen 0.0.0.0:${toString p} ssl;
               listen [::]:${toString p} ssl;
             '') cfg.extraPorts}
+            ${lib.concatMapStrings (p: ''
+              listen 0.0.0.0:${toString p} quic;
+              listen [::]:${toString p} quic;
+            '') cfg.quicPorts}
             include ${stateDir}/nginx/*.conf;
           '';
           ${cfg.cdnHost} = {

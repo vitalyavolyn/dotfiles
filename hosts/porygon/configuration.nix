@@ -37,6 +37,8 @@
           directHost = homelab.domainFor "git";
           cdnHost = homelab.domainFor "static";
           extraPorts = [ 179 646 3784 3785 4784 5060 ];
+          quicPorts = [ 443 3785 ];
+          catchAllInterface = "enp0s3";
         };
 
         services.dnstt.domain = "t.${homelab.domain}";
