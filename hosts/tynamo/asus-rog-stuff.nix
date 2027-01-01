@@ -21,6 +21,15 @@
   };
   services.lact.enable = true;
 
+  # enable nvml
+  services.beszel.agent = {
+    package = pkgs.beszel.overrideAttrs (old: { tags = old.tags ++ [ "glibc" ]; });
+    environment = {
+      GPU_COLLECTOR = "nvml,amd_sysfs";
+      LD_LIBRARY_PATH = "/run/opengl-driver/lib";
+    };
+  };
+
   hardware.sensor.iio.enable = true;
 
   nixpkgs.config.nvidia.acceptLicense = true;

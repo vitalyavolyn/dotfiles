@@ -17,6 +17,8 @@
       acme-eepo
       nginx
       umami
+      beszel-hub
+      beszel-agent
       claude-code
       # codex-cli
     ];
@@ -43,6 +45,10 @@
           SSH_DOMAIN = homelab.domainFor "git";
         };
         services.postgresql.dataDir = "/mnt/extra/postgresql";
+        services.beszel.agent = {
+          environment.EXTRA_FILESYSTEMS = "/mnt/extra";
+          smartmon.enable = false;
+        };
 
         services.forgejo-runner.instances.default.settings.server.connections.default = {
           url = "${homelab.urlFor "git"}/";

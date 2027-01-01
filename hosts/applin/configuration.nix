@@ -9,6 +9,7 @@
       dev
       ghostty
       tailscale
+      beszel-agent
       vlc
       streaming
       minecraft

@@ -98,6 +98,10 @@ let
       port = 1411;
       exposures = [ "cloudflare" ];
     };
+    beszel = {
+      node = "porygon";
+      port = 8090;
+    };
     umami = {
       node = "porygon";
       port = 3004;

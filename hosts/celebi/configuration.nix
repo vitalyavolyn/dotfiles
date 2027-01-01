@@ -7,6 +7,7 @@
     includes = with den.aspects; [
       desktop-gnome
       tailscale
+      beszel-agent
       dev
       spotify
       qflipper

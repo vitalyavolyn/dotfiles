@@ -17,6 +17,7 @@
       larapaper
       miniflux
       pocket-id
+      beszel-agent
       cloudflared
       acme-eepo
       nginx
@@ -52,6 +53,7 @@
         services.immich.mediaLocation = "/mnt/media/immich";
         services.home-assistant-container.volumes = [ "/mnt/media/home-assistant:/config" ];
         services.paperless.domain = homelab.domainFor "paperless";
+        services.beszel.agent.environment.EXTRA_FILESYSTEMS = "/mnt/media";
 
         # x86_64 runner, kept separate from porygon's ARM runner so
         # amd64-only jobs (image publishing) can target it specifically.
