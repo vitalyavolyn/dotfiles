@@ -7,6 +7,7 @@
     includes = with den.aspects; [
       base-linux
       xray
+      dnstt
       tailscale
       foundry
       podman
@@ -35,7 +36,10 @@
         services.xray = {
           directHost = homelab.domainFor "git";
           cdnHost = homelab.domainFor "static";
+          extraPorts = [ 179 646 3784 3785 4784 5060 ];
         };
+
+        services.dnstt.domain = "t.${homelab.domain}";
 
         services.foundryvtt.hostName = homelab.domainFor "foundry";
         services.forgejo.stateDir = "/mnt/extra/forgejo";

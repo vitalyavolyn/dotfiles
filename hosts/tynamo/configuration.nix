@@ -25,6 +25,7 @@
       steam
       sunshine
       logiops
+      proxy-clients
     ];
 
     nixos = { pkgs, ... }:

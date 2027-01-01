@@ -23,6 +23,7 @@
       helium
       todoist
       work-cal-export
+      proxy-clients
     ];
 
     darwin = {

@@ -22,9 +22,13 @@
             network = "xhttp";
             xhttpSettings = { path = "/@path@"; mode = "auto"; };
           };
+          sniffing = {
+            enabled = true;
+            destOverride = [ "http" "tls" "quic" ];
+          };
         }];
         outbounds = [
-          { tag = "direct"; protocol = "freedom"; }
+          { tag = "direct"; protocol = "freedom"; streamSettings.sockopt.domainStrategy = "UseIPv4"; }
           { tag = "block"; protocol = "blackhole"; }
         ];
         # Keep proxy clients out of loopback, the tailnet, podman and OCI metadata.
@@ -68,6 +72,12 @@
           description = "Existing public nginx virtual host";
         };
 
+        extraPorts = lib.mkOption {
+          type = lib.types.listOf lib.types.port;
+          default = [ ];
+          description = "Additional TCP ports serving the direct host, for networks that filter 443";
+        };
+
         cdnHost = lib.mkOption {
           type = lib.types.str;
           description = "Virtual host reached through Cloudflare's proxy";
@@ -82,7 +92,9 @@
 
         systemd.services.xray-init = {
           description = "Generate Xray secrets if missing and render its config";
-          path = [ cfg.package pkgs.openssl ];
+          after = [ "network-online.target" ];
+          wants = [ "network-online.target" ];
+          path = [ cfg.package pkgs.openssl pkgs.dig ];
           serviceConfig = {
             Type = "oneshot";
             RemainAfterExit = true;
@@ -115,10 +127,22 @@
             chgrp nginx "$dir/nginx/location.conf"
             chmod 0640 "$dir/nginx/location.conf"
 
-            link() { echo "vless://$uuid@$1:443?encryption=$encryption&security=tls&sni=$1&fp=chrome&alpn=h2&type=xhttp&host=$1&path=%2F$path&mode=$2#$3"; }
+            ip="$(dig +short +time=2 +tries=2 A ${cfg.directHost} @1.1.1.1 | grep -Em1 '^[0-9.]+$' || true)"
+            if [ -n "$ip" ]; then
+              echo "$ip" > "$dir/ip"
+            elif [ -s "$dir/ip" ]; then
+              ip="$(cat "$dir/ip")"
+            fi
+
+            link() { echo "vless://$uuid@$1:$2?encryption=$encryption&security=tls&sni=$3&fp=chrome&alpn=h2&type=xhttp&host=$3&path=%2F$path&mode=$4#$5"; }
             {
-              link ${cfg.directHost} auto porygon-direct
-              link ${cfg.cdnHost} packet-up porygon-cloudflare
+              link ${cfg.directHost} 443 ${cfg.directHost} auto porygon-direct
+              link ${cfg.cdnHost} 443 ${cfg.cdnHost} packet-up porygon-cloudflare
+              if [ -n "$ip" ]; then
+                for port in ${toString ([ 443 ] ++ cfg.extraPorts)}; do
+                  link "$ip" "$port" ${cfg.directHost} auto "porygon-ip-$port"
+                done
+              fi
             } > "$dir/client-links.txt"
           '';
         };
@@ -135,9 +159,17 @@
           after = [ "xray-init.service" ];
         };
 
+        networking.firewall.allowedTCPPorts = cfg.extraPorts;
+
         # The wildcard include matches nothing rather than breaking nginx if xray-init fails.
         services.nginx.virtualHosts = {
-          ${cfg.directHost}.extraConfig = "include ${stateDir}/nginx/*.conf;";
+          ${cfg.directHost}.extraConfig = ''
+            ${lib.concatMapStrings (p: ''
+              listen 0.0.0.0:${toString p} ssl;
+              listen [::]:${toString p} ssl;
+            '') cfg.extraPorts}
+            include ${stateDir}/nginx/*.conf;
+          '';
           ${cfg.cdnHost} = {
             useACMEHost = homelab.domain;
             forceSSL = true;
