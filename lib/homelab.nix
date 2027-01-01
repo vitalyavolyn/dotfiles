@@ -2,7 +2,6 @@
 
 let
   domain = "eepo.boo";
-  tailnetName = "ewe-lizard.ts.net";
 
   nodes = {
     applin.tailnetIp = "100.86.54.113";
@@ -144,7 +143,7 @@ let
   };
 in
 {
-  inherit domain tailnetName nodes services domainFor urlFor portFor backendForService;
+  inherit domain nodes services domainFor urlFor portFor backendForService;
 
   privateVirtualHostsFor = node: lib.mapAttrs'
     (name: service:

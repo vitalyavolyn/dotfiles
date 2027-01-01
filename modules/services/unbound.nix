@@ -5,12 +5,6 @@
     let cfg = config.services.unbound.eepoZone; in
     {
       options.services.unbound.eepoZone = {
-        tailnetName = lib.mkOption {
-          type = lib.types.str;
-          description = "Tailscale tailnet hostname suffix";
-          example = "tail1234.ts.net";
-        };
-
         cloudflareNs = lib.mkOption {
           type = lib.types.listOf lib.types.str;
           description = ''
@@ -56,14 +50,6 @@
               access-control = [ "100.64.0.0/10 allow" "127.0.0.0/8 allow" ];
               local-data = cfg.localData;
             };
-
-            # Resolve CNAME targets (*.ts.net) via Tailscale's internal DNS
-            forward-zone = [
-              {
-                name = "${cfg.tailnetName}.";
-                forward-addr = "100.100.100.100";
-              }
-            ];
 
             # Send public eepo.boo queries to Cloudflare's authoritative NS
             stub-zone = [
